@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>下饭的不是菜，是陪伴｜B站「电子榨菜」数据新闻</title>
+<meta name="description" content="1,618 条B站评论、575 个视频、212 份大学生问卷：一次关于「电子榨菜」的互动数据报道。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" role="slider" tabindex="0" aria-label="阅读进度" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="progress-rail" id="progressRail">
+    <span class="progress-buffer" id="progressBuffer"></span>
+    <span class="progress-fill" id="progressBar"></span>
+    <span class="progress-ticks" id="progressTicks" aria-hidden="true"></span>
+    <span class="progress-tv" id="progressTv" aria-hidden="true">
+      <svg viewBox="0 0 36 38">
+        <path d="M18 12 L11.6 4.6" fill="none" stroke="#211C17" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M18 12 L24.4 4.6" fill="none" stroke="#211C17" stroke-width="1.9" stroke-linecap="round"/>
+        <rect x="4" y="11.5" width="28" height="21" rx="6" fill="#D1462B" stroke="#211C17" stroke-width="1.6"/>
+        <rect x="8" y="15.2" width="20" height="13.6" rx="3.2" fill="#FBF5E6"/>
+        <rect x="12.2" y="17.4" width="3.4" height="7.4" rx="1.7" fill="#211C17"/>
+        <rect x="20.4" y="17.4" width="3.4" height="7.4" rx="1.7" fill="#211C17"/>
+        <path d="M11 32.5 L9.4 35.6" fill="none" stroke="#211C17" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M25 32.5 L26.6 35.6" fill="none" stroke="#211C17" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </span>
+  </div>
+  <div class="progress-tip" id="progressTip" aria-hidden="true"></div>
+</div>
+
+<nav class="side-nav" aria-label="章节导航">
+  <a href="#home" data-sec="home" class="active"><span>封面</span></a>
+  <a href="#habit" data-sec="habit"><span>01 习惯</span></a>
+  <a href="#supply" data-sec="supply"><span>02 供给</span></a>
+  <a href="#time" data-sec="time"><span>03 时间</span></a>
+  <a href="#comments" data-sec="comments"><span>04 评论区</span></a>
+  <a href="#survey" data-sec="survey"><span>05 问卷</span></a>
+  <a href="#ending" data-sec="ending"><span>06 结语</span></a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <div class="wrap hero-inner">
+    <div class="hero-top">
+      <span class="brand"><i></i> 电子榨菜观察</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>下饭的<br>不是菜，<br><em>是陪伴</em></h1>
+        <p class="hero-sub">
+          我们抓取了 <strong>575 个 B 站视频</strong>、<strong>1,618 条评论</strong>，又问询了 <strong>212 位大学生</strong>。
+          当「电子榨菜」成为一代人的饭桌背景音，我们想知道：被端上桌的，究竟是内容，还是别的什么。
+        </p>
+        <a href="#habit" class="btn-start">开始阅读 <span class="arrow">↓</span></a>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="danmaku" id="danmaku"></div>
+        <svg class="bowl" viewBox="0 0 460 470" role="img" aria-label="一碗冒着热气、插着筷子的米饭">
+          <ellipse cx="230" cy="426" rx="152" ry="20" fill="#E2D3B5"/>
+          <!-- steam -->
+          <g class="steam" fill="none" stroke="#B7A686" stroke-width="5" stroke-linecap="round">
+            <path d="M165 168 C150 132 185 118 170 78 C162 58 175 42 182 30"/>
+            <path d="M228 160 C214 122 250 108 236 66 C228 44 242 28 248 14"/>
+            <path d="M292 170 C278 136 312 122 298 84 C290 64 304 48 310 36"/>
+          </g>
+          <!-- chopsticks -->
+          <g stroke-linecap="round">
+            <line x1="296" y1="222" x2="436" y2="88" stroke="#8B5A2B" stroke-width="10"/>
+            <line x1="318" y1="238" x2="450" y2="112" stroke="#A56B35" stroke-width="9"/>
+          </g>
+          <!-- bowl foot -->
+          <path d="M172 386 L184 424 Q230 438 276 424 L288 386 Z" fill="#9E2E19"/>
+          <!-- bowl body -->
+          <path d="M66 246 C74 346 138 398 230 398 C322 398 386 346 394 246 Z" fill="#D1462B"/>
+          <path d="M78 282 Q230 318 382 282" fill="none" stroke="rgba(255,250,238,.28)" stroke-width="5"/>
+          <path d="M88 316 Q230 352 372 316" fill="none" stroke="rgba(255,250,238,.2)" stroke-width="5"/>
+          <!-- rim -->
+          <ellipse cx="230" cy="246" rx="164" ry="44" fill="#FBF5E6" stroke="#211C17" stroke-width="5"/>
+          <ellipse cx="230" cy="242" rx="142" ry="33" fill="#EFE1C4"/>
+          <!-- rice -->
+          <path d="M98 238 C108 196 150 186 174 198 C190 166 230 160 256 184 C286 166 328 184 332 210 C358 208 368 226 362 242 C290 270 170 270 98 238 Z" fill="#FFFCF3" stroke="#211C17" stroke-width="5" stroke-linejoin="round"/>
+          <g fill="none" stroke="#D8C7A5" stroke-width="4" stroke-linecap="round">
+            <path d="M148 218 q8 -8 16 0"/><path d="M200 196 q9 -8 17 0"/>
+            <path d="M244 214 q8 -8 16 0"/><path d="M292 204 q8 -8 16 0"/>
+            <path d="M180 234 q8 -8 16 0"/><path d="M320 228 q8 -8 16 0"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ KPI STRIP ============ -->
+<section class="kpi-strip" aria-label="关键数字">
+  <div class="wrap kpi-grid">
+    <div class="kpi">
+      <div class="kpi-num"><span class="count" data-to="69.34" data-dec="2">0</span><small>%</small></div>
+      <p>每天至少观看一次<br><span>106 人「几乎每顿饭都会看」</span></p>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num"><span class="count" data-to="4.25" data-dec="2">0</span><small>亿</small></div>
+      <p>575 个样本视频总播放<br><span>去重后仍是一个巨大的注意力池</span></p>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num"><span class="count" data-to="693.4" data-dec="1">0</span><small>万</small></div>
+      <p>样本视频总点赞<br><span>平均每个视频 1.2 万次赞</span></p>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num"><span class="count" data-to="90.09" data-dec="2">0</span><small>%</small></div>
+      <p>会主动浏览评论区<br><span>只有 9.91% 的人基本不看</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>电子榨菜</span><i>✦</i><span>陪伴</span><i>✦</i><span>下饭</span><i>✦</i><span>治愈</span><i>✦</i><span>助眠</span><i>✦</i><span>考研</span><i>✦</i><span>打工人</span><i>✦</i><span>快乐</span><i>✦</i><span>怀旧</span><i>✦</i><span>评论区</span><i>✦</i><span>一人食</span><i>✦</i><span>背景音</span><i>✦</i>
+    <span>电子榨菜</span><i>✦</i><span>陪伴</span><i>✦</i><span>下饭</span><i>✦</i><span>治愈</span><i>✦</i><span>助眠</span><i>✦</i><span>考研</span><i>✦</i><span>打工人</span><i>✦</i><span>快乐</span><i>✦</i><span>怀旧</span><i>✦</i><span>评论区</span><i>✦</i><span>一人食</span><i>✦</i><span>背景音</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ 01 习惯 ============ -->
+<section class="section" id="habit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">01</div>
+      <h2>先别急着吃饭，<br>先点开一个视频</h2>
+    </div>
+    <p class="lead reveal">
+      212 位大学生里，<strong>147 人每天至少看一次</strong>电子榨菜；每两个人里，就有一个「几乎每顿饭都会看」。
+      它已经不再是偶尔的消遣，而是一顿饭开始前的固定动作。
+    </p>
+
+    <div class="habit-grid">
+      <div class="card waffle-card reveal">
+        <div class="card-head">
+          <h3>212 个人，212 个点</h3>
+          <span class="tag">问卷第 1 题 · 单选</span>
+        </div>
+        <p class="card-sub">每个点代表 1 位受访者。悬停或点击图例，高亮对应人群。</p>
+        <div id="waffle" class="waffle" role="img" aria-label="212 位受访者观看频率的点阵图"></div>
+        <div id="waffleLegend" class="waffle-legend"></div>
+      </div>
+
+      <div class="habit-side">
+        <div class="card reveal">
+          <div class="card-head">
+            <h3>他们在哪里看？</h3>
+            <span class="tag">单选 · 212 人</span>
+          </div>
+          <div id="platformBars" class="hbars"></div>
+          <p class="note">B站以 30.19% 排在第一位。这也是我们把镜头对准 B 站的原因。</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-head">
+            <h3>什么时候看？</h3>
+            <span class="tag">多选 · 212 人</span>
+          </div>
+          <div id="momentBars" class="hbars"></div>
+          <p class="note">不只是饭点：宿舍休息、睡前、学习间隙，都是电子榨菜的「上桌时刻」。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pullquote reveal">
+      <span class="pq-mark">“</span>
+      电子榨菜填的不只是胃的旁边，<br>更是那些不知道该把眼睛放在哪里的空档。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 供给 ============ -->
+<section class="section section-alt" id="supply">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">02</div>
+      <h2>一个 4.25 亿播放的<br>「下饭菜」货架</h2>
+    </div>
+    <p class="lead reveal">
+      我们以 14 个关键词在 B 站搜索，每个关键词取前 48 条结果，剔除直播、活动页等非视频页面并去重后，
+      得到 <strong>575 个视频、318 位 UP 主</strong>。究竟什么样的内容，被端上了当代年轻人的饭桌？
+    </p>
+
+    <div class="supply-stats reveal">
+      <div class="ss"><div class="ss-num"><span class="count" data-to="575" data-dec="0">0</span></div><p>去重后视频</p></div>
+      <div class="ss"><div class="ss-num"><span class="count" data-to="4.25" data-dec="2">0</span><small>亿</small></div><p>总播放</p></div>
+      <div class="ss"><div class="ss-num"><span class="count" data-to="693.4" data-dec="1">0</span><small>万</small></div><p>总点赞</p></div>
+      <div class="ss"><div class="ss-num"><span class="count" data-to="318" data-dec="0">0</span></div><p>位 UP 主</p></div>
+    </div>
+
+    <div class="card explorer reveal">
+      <div class="explorer-head">
+        <div>
+          <h3>14 个关键词，谁最能「下饭」？</h3>
+          <p class="card-sub">点击任意关键词，查看它的播放、点赞与时长画像。切换右上角指标，看不同维度下的排序。</p>
+        </div>
+        <div class="tabs" id="kwTabs">
+          <button class="tab active" data-metric="play">总播放</button>
+          <button class="tab" data-metric="n">视频数</button>
+          <button class="tab" data-metric="medDurMin">时长中位</button>
+        </div>
+      </div>
+      <div class="explorer-body">
+        <div id="kwChart" class="kw-chart"></div>
+        <aside id="kwDetail" class="kw-detail" aria-live="polite"></aside>
+      </div>
+      <p class="note">按 BV 去重；播放、点赞等为采集时点公开数据，部分视频未显示投币等指标，统计时按缺失处理。</p>
+    </div>
+
+    <div class="dual-grid">
+      <div class="card reveal">
+        <div class="card-head">
+          <h3>多长才配叫「电子榨菜」？</h3>
+          <div class="tabs tabs-sm" id="durTabs">
+            <button class="tab active" data-metric="n">视频数</button>
+            <button class="tab" data-metric="medPlay">中位播放</button>
+          </div>
+        </div>
+        <div id="durChart" class="vbars" aria-label="视频时长分箱柱状图"></div>
+        <p class="note" id="durNote">15–60 分钟的中长视频拿走了最多播放；超过 1 小时的超长合集有 78 个，是深夜与周末的背景音。</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head">
+          <h3>被贴得最多的标签</h3>
+          <span class="tag">575 个视频 · 标签出现次数</span>
+        </div>
+        <div id="tagCloud" class="tag-cloud" aria-label="视频标签词云"></div>
+        <p class="note">「搞笑」出现 105 次，是绝对的流量底色；「电子榨菜」只出现 22 次，「治愈」28 次。</p>
+      </div>
+    </div>
+
+    <div class="topv reveal">
+      <div class="topv-head">
+        <h3>播放量 TOP 15：被端上桌的「硬菜」</h3>
+        <span class="tag">去重后 575 个视频</span>
+      </div>
+      <div id="topVideos" class="topv-list"></div>
+      <button id="topvMore" class="btn-more" type="button">展开全部 15 条 <span>＋</span></button>
+      <p class="note">《大明王朝1566》解说一条视频拿下 4,846 万播放，并在播放、点赞、投币、收藏、弹幕、分享六项指标上全部位列样本第一。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 时间 ============ -->
+<section class="section" id="time">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">03</div>
+      <h2>晚上八点，<br>评论区准时上菜</h2>
+    </div>
+    <p class="lead reveal">
+      1,618 条评论，时间从 2018 年一路排到 2026 年。把它们按小时摊开，一条清晰的作息曲线浮现出来：
+      <strong>越晚，越热闹。</strong>
+    </p>
+
+    <div class="time-grid">
+      <div class="card clock-card reveal">
+        <div class="clock-wrap">
+          <svg id="hourChart" viewBox="0 0 480 480" role="img" aria-label="24 小时评论分布环形柱状图"></svg>
+          <div class="clock-center">
+            <div class="clock-hour" id="clockHour">20:00</div>
+            <div class="clock-meta" id="clockMeta">128 条评论 · 占 7.91%</div>
+            <div class="clock-tag" id="clockTag">全天峰值</div>
+          </div>
+        </div>
+        <div class="clock-legend">
+          <span><i class="lg lg-eve"></i>18–23 点</span>
+          <span><i class="lg lg-peak"></i>20 点峰值</span>
+          <span><i class="lg lg-rest"></i>其余时段</span>
+          <em>悬停或点按任一小时查看</em>
+        </div>
+      </div>
+
+      <div class="time-side">
+        <div class="time-insights reveal">
+          <div class="ti">
+            <div class="ti-num"><span class="count" data-to="43.39" data-dec="2">0</span><small>%</small></div>
+            <p>的评论集中在 18–23 点<br><span>702 条，晚饭后的五小时</span></p>
+          </div>
+          <div class="ti">
+            <div class="ti-num"><span class="count" data-to="180" data-dec="0">0</span><small>条</small></div>
+            <p>评论发生在凌晨 0–2 点<br><span>占总量的 11.12%</span></p>
+          </div>
+          <div class="ti">
+            <div class="ti-num"><span class="count" data-to="17.18" data-dec="2">0</span><small>%</small></div>
+            <p>的评论出现在周五<br><span>278 条，一周里最多</span></p>
+          </div>
+        </div>
+
+        <div class="card weekday-card reveal">
+          <div class="card-head">
+            <h3>一周里，哪天最想找点陪伴？</h3>
+            <span class="tag">评论条数</span>
+          </div>
+          <div id="weekdayChart" class="weekday"></div>
+          <p class="note">周五最高，周一最低——工作日的疲惫，在周五晚上最先漫出来。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card delay-card reveal">
+      <div class="delay-head">
+        <h3>一条评论的「保质期」有多长？</h3>
+        <span class="tag">评论相对视频发布的延迟 · 对数刻度</span>
+      </div>
+      <div id="delayTrack" class="delay-track"></div>
+      <p class="note">一半评论发生在视频发布后 3 天内，但 10% 的评论迟到 10 个月以上，最久的一条等了 6.7 年——电子榨菜是耐储存的，老剧与老综艺总会被重新翻出来配饭。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 评论区 ============ -->
+<section class="section section-alt" id="comments">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">04</div>
+      <h2>在评论区，<br>没人说「电子榨菜」</h2>
+    </div>
+    <p class="lead reveal">
+      一个反直觉的发现：在 1,618 条评论里，<strong>「电子榨菜」出现 0 次，「下饭」只出现 1 次</strong>。
+      可在视频标签里，它们无处不在。标签是平台给内容贴的；评论区里的人，只聊自己。
+    </p>
+
+    <div class="zero-contrast reveal">
+      <div class="zc-item">
+        <div class="zc-label">575 个视频的标签里</div>
+        <div class="zc-num"><span class="count" data-to="22" data-dec="0">0</span><small>次</small></div>
+        <p>「电子榨菜」被写了 22 次<br>「下饭」被写了 28 次</p>
+      </div>
+      <div class="zc-vs">VS</div>
+      <div class="zc-item hot">
+        <div class="zc-label">1,618 条评论里</div>
+        <div class="zc-num"><span class="count" data-to="0" data-dec="0">0</span><small>次</small></div>
+        <p>「电子榨菜」一次也没出现<br>「下饭」只出现 1 次</p>
+      </div>
+    </div>
+
+    <div class="theme-grid">
+      <div class="card reveal">
+        <div class="card-head">
+          <h3>评论区都在聊什么？</h3>
+          <span class="tag">关键词多标签命中</span>
+        </div>
+        <p class="card-sub">占比分母为 1,618 条评论；一条评论可命中多个主题，故占比之和大于 100%。</p>
+        <div id="themeBars" class="hbars"></div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-head">
+          <h3>高频词云</h3>
+          <span class="tag">字号 = 命中评论数</span>
+        </div>
+        <p class="card-sub">悬停查看出现在多少条评论里；点击<u>带下划线</u>的词，去听一句真心话。</p>
+        <div id="wordCloud" class="word-cloud" aria-label="评论高频词云"></div>
+        <div class="emoji-block">
+          <div class="emoji-title">评论区的表情，出卖了情绪</div>
+          <div id="emojiRow" class="emoji-row"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q10-head">
+      <div class="card reveal">
+        <div class="card-head">
+          <h3>我们为什么爱看评论区？</h3>
+          <span class="tag">多选 · 212 人</span>
+        </div>
+        <div id="q10Bars" class="radial-chart"></div>
+      </div>
+      <div class="q10-copy reveal">
+        <p class="eyebrow">评论切片 <span class="sep"></span> VOICES</p>
+        <h3>16 条真实评论，<br>关于被陪伴的滋味</h3>
+        <p>点击标签筛选主题；这些是公开评论的原文摘录，部分有截断。它们不宏大，却几乎每一句都对应着具体的一天。</p>
+        <div class="chips" id="quoteFilters" role="tablist" aria-label="评论主题筛选">
+          <button class="chip active" data-cat="all">全部 16</button>
+          <button class="chip" data-cat="exam">深夜与考场</button>
+          <button class="chip" data-cat="work">疲惫与治愈</button>
+          <button class="chip" data-cat="happy">怀旧与快乐</button>
+          <button class="chip" data-cat="plot">剧情与脑洞</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quoteGrid" class="quotes"></div>
+  </div>
+</section>
+
+<!-- ============ 05 问卷 ============ -->
+<section class="section" id="survey">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">05</div>
+      <h2>我们都以为，<br>自己只是「随便看看」</h2>
+    </div>
+    <p class="lead reveal">
+      212 份问卷里，藏着几个互相打架的答案。先来做几道他们做过的题——看看你和大多数人，是不是一边的。
+    </p>
+
+    <div class="card quiz reveal">
+      <div class="quiz-top">
+        <div class="quiz-tabs" id="quizTabs" role="tablist"></div>
+        <span class="quiz-note">212 位大学生 · 线上问卷 · 非概率抽样</span>
+      </div>
+      <div class="quiz-body">
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-opts" id="quizOpts"></div>
+        <div class="quiz-feedback" id="quizFeedback">选一个最接近你的答案，看看 212 个人怎么选。</div>
+      </div>
+    </div>
+
+    <div class="emotion-card reveal">
+      <div class="emotion-copy">
+        <p class="eyebrow">情绪光谱</p>
+        <h3>看完电子榨菜，<br>他们说自己感觉如何？</h3>
+        <p>快乐、治愈、解压、共鸣排在前列；明确感到「负面情绪」的只有 9.43%。电子榨菜不是没有代价，但它首先是一种低成本的自我调节。</p>
+      </div>
+      <div class="emotion-bars">
+        <div id="emotionBars" class="emotion-viz"></div>
+        <p class="note">多选 · 212 人 · 占比之和大于 100%</p>
+      </div>
+    </div>
+
+    <div class="contradiction reveal">
+      <p class="eyebrow light">最矛盾的三组回答</p>
+      <h3>身体很诚实，嘴上说「还好」</h3>
+      <p class="contra-lead">按住每组中间的圆点往左右拖，把两种回答拉开看——同一批人，一边怎么说，一边怎么做。</p>
+      <div class="contra-grid">
+        <div class="contra cmp" data-cmp>
+          <div class="cmp-view" role="slider" tabindex="0" aria-label="拖动对比：0% 的人说形成了观看习惯，69.81% 的人没视频可看时会无聊、少点什么或找事做" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52">
+            <div class="cmp-pane cmp-b">
+              <div class="cmp-inner">
+                <div class="cmp-kicker">没视频可看时</div>
+                <div class="cmp-num">69.81<small>%</small></div>
+                <div class="cmp-desc">会无聊、少点什么，或赶紧找事做</div>
+              </div>
+            </div>
+            <div class="cmp-pane cmp-a">
+              <div class="cmp-inner">
+                <div class="cmp-kicker">为什么看</div>
+                <div class="cmp-num">0<small>%</small></div>
+                <div class="cmp-desc">选择「形成了观看习惯」</div>
+              </div>
+            </div>
+            <div class="cmp-handle" aria-hidden="true"><span class="cmp-knob"><svg viewBox="0 0 18 10"><path d="M1 5h16M1 5l3.2-3.2M1 5l3.2 3.2M17 5l-3.2-3.2M17 5l-3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="cmp-hint" aria-hidden="true">← 拖动圆点对比 →</div>
+          </div>
+          <p class="contra-cap">没人承认「不看反而不自在」，却有近七成人说，没视频会觉得无聊、少点什么，或赶紧找别的事做。</p>
+          <p class="contra-src">B：没视频可看时 · 无聊 + 少点什么 + 找事做<br>A：为什么看 · 选项「形成了观看习惯」· 0 人</p>
+        </div>
+
+        <div class="contra cmp" data-cmp>
+          <div class="cmp-view" role="slider" tabindex="0" aria-label="拖动对比：23.11% 的人在独自吃饭时看，34.91% 的人不想一个人吃饭、希望有内容陪伴" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52">
+            <div class="cmp-pane cmp-b">
+              <div class="cmp-inner">
+                <div class="cmp-kicker">为什么看</div>
+                <div class="cmp-num">34.91<small>%</small></div>
+                <div class="cmp-desc">不想一个人吃饭，希望有内容陪伴</div>
+              </div>
+            </div>
+            <div class="cmp-pane cmp-a">
+              <div class="cmp-inner">
+                <div class="cmp-kicker">在什么情况下看</div>
+                <div class="cmp-num">23.11<small>%</small></div>
+                <div class="cmp-desc">选择「独自吃饭时」</div>
+              </div>
+            </div>
+            <div class="cmp-handle" aria-hidden="true"><span class="cmp-knob"><svg viewBox="0 0 18 10"><path d="M1 5h16M1 5l3.2-3.2M1 5l3.2 3.2M17 5l-3.2-3.2M17 5l-3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="cmp-hint" aria-hidden="true">← 拖动圆点对比 →</div>
+          </div>
+          <p class="contra-cap">只有 23.11% 说自己在「独自吃饭时」看；却有 34.91% 承认，理由是「不想一个人吃饭，希望有内容陪伴」。</p>
+          <p class="contra-src">B：为什么看 · 不想一个人吃饭，希望有内容陪伴<br>A：在什么情况下看 · 独自吃饭时</p>
+        </div>
+
+        <div class="contra cmp" data-cmp>
+          <div class="cmp-view" role="slider" tabindex="0" aria-label="拖动对比：90.09% 的人会主动浏览评论区，82.08% 的人被与自己有相同感受的评论吸引" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52">
+            <div class="cmp-pane cmp-b">
+              <div class="cmp-inner">
+                <div class="cmp-kicker">评论吸引你的原因</div>
+                <div class="cmp-num">82.08<small>%</small></div>
+                <div class="cmp-desc">与自己有相同感受的评论</div>
+              </div>
+            </div>
+            <div class="cmp-pane cmp-a">
+              <div class="cmp-inner">
+                <div class="cmp-kicker">会浏览评论区吗</div>
+                <div class="cmp-num">90.09<small>%</small></div>
+                <div class="cmp-desc">经常 + 偶尔，会主动浏览</div>
+              </div>
+            </div>
+            <div class="cmp-handle" aria-hidden="true"><span class="cmp-knob"><svg viewBox="0 0 18 10"><path d="M1 5h16M1 5l3.2-3.2M1 5l3.2 3.2M17 5l-3.2-3.2M17 5l-3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="cmp-hint" aria-hidden="true">← 拖动圆点对比 →</div>
+          </div>
+          <p class="contra-cap">90.09% 会主动浏览评论区；其中 82.08% 被「与自己有相同感受的评论」吸引——我们看评论，其实是在找同类。</p>
+          <p class="contra-src">B：评论吸引你的原因 · 与自己有相同感受<br>A：会浏览评论区 · 经常 + 偶尔</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 结语 ============ -->
+<section class="ending" id="ending">
+  <div class="wrap">
+    <div class="ending-head reveal">
+      <p class="eyebrow">结语 <span class="sep"></span> EPILOGUE</p>
+      <h2 class="ending-title">所以，<br>电子榨菜到底是什么？</h2>
+    </div>
+
+    <div class="ending-copy reveal">
+      <p>它当然是一段视频。是 31 分钟的《大明王朝1566》，是 37 小时的 Runningman 合集，是 8.8 分钟的无厘头段子，也是 37 分钟轻轻说话的洗头声。</p>
+      <p>但它更像一种「背景陪伴」。212 人里，只有 23.11% 在独自吃饭时打开它；更多人是在宿舍休息、睡前、学习间隙和无聊时。它填补的不只是餐桌，是那些一个人、不知道该把眼睛放在哪里的时刻。</p>
+      <p>评论区印证了这一点：没人用「电子榨菜」形容自己正在看的东西。他们说「考研还有九天，祝我上岸吧」，说「看完整个人都软了」，说「每天两眼一睁就是干」。</p>
+      <p class="big-line">下饭的不是菜，是陪伴。</p>
+      <p>而所谓陪伴，有时只是屏幕里有人说话，评论区里有人说：我也是。</p>
+    </div>
+
+    <div class="prescription reveal">
+      <div class="rx-head">
+        <span class="rx-label">今晚的榨菜处方</span>
+        <span class="rx-sub">视频来自真实样本 · 心声来自真实评论</span>
+      </div>
+      <p class="rx-question">今晚，你想被什么陪一会儿？</p>
+      <div class="rx-moods" id="rxMoods"></div>
+      <div class="rx-result" id="rxResult" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 方法与说明 ============ -->
+<section class="method" id="method">
+  <div class="wrap">
+    <div class="method-head reveal">
+      <div>
+        <p class="eyebrow">METHODOLOGY</p>
+        <h2>数据与方法</h2>
+      </div>
+      <p>一份负责任的数据报道，应该把口径和局限讲清楚。以下是本专题全部数据的来源与处理方式。</p>
+    </div>
+
+    <div class="method-grid">
+      <div class="method-card reveal">
+        <span class="m-num">01</span>
+        <h3>视频样本 · 575 个</h3>
+        <p>在 B 站搜索 14 个关键词：吃饭必看、吃饭搭子、下饭视频推荐、下饭综艺、下饭视频、电子榨菜、综艺名场面、游戏实况、影视解说、日常Vlog、宠物日常、搞笑视频、沉浸式视频、生活记录。每个关键词取搜索结果 48 条，采集于 2026-12-09 至 12-10。</p>
+        <p>剔除 27 条直播、活动页等非视频页面，并按 BV 去重（跨表重叠保留 3 号表，同表重复保留采集时间最新的一条）后，得到 575 个视频、318 位 UP 主。</p>
+      </div>
+      <div class="method-card reveal">
+        <span class="m-num">02</span>
+        <h3>评论样本 · 1,618 条</h3>
+        <p>围绕 34 个视频链接（33 个唯一标题）采集，每个视频最多 50 条，共 1,618 条；评论时间跨度 2018-12-05 至 2026-12-13。评论内容为公开页面文本，原文摘录时仅作截断，不做改写。</p>
+        <p>该样本是「高互动 / 近期视频的热门评论」而非全站随机评论；评论文件不含评论点赞数，因此本专题不对「最高赞评论」作任何推断。</p>
+      </div>
+      <div class="method-card reveal">
+        <span class="m-num">03</span>
+        <h3>问卷样本 · 212 份</h3>
+        <p>《下饭的不是菜，是陪伴——大学生电子榨菜观看习惯与情绪体验调查问卷》，有效填写 212 人次，对象为大学生，线上自愿填答，属于非概率抽样，推及全体大学生时需谨慎。</p>
+        <p>多选题各选项视为独立二分类，百分比之和可能超过 100%；样本中「从不观看」者 14 人，仍纳入全部题目。</p>
+      </div>
+    </div>
+
+    <ul class="method-notes reveal">
+      <li><strong>主题归类口径：</strong>「学习」「焦虑」「失眠 / 睡眠」「陪伴」「工作」等主题为关键词命中（多标签），一条评论可命中多个主题，占比之和大于 100%；宽口径词（如「一个人」）可能混入字面用法，仅作趋势参考。</li>
+      <li><strong>数值口径：</strong>视频播放、点赞、收藏、投币、弹幕、分享均为采集时点页面公开数值；部分视频未显示投币等指标，按缺失处理，不补零。播放等指标存在极端值，部分图表使用中位数而非均值。</li>
+      <li><strong>采样偏差：</strong>搜索结果为平台排序截断，发布时间偏新、头部集中；评论样本与视频样本并非同一随机总体。因此本专题关注「样本里呈现的模式」，不声称代表 B 站全站或全体年轻人。</li>
+      <li><strong>时间说明：</strong>数据采集于 2026 年 12 月，平台数据会随时间变化；「2026 年评论占 64.4%」受采集时点与视频池影响，故正文未据此推断评论总量的年度增长。</li>
+    </ul>
+
+    <footer class="footer">
+      <div class="footer-line">下饭的不是菜，是陪伴。</div>
+      <div class="footer-meta">
+        <span>互动数据新闻专题 · 2026.12</span>
+        <span>数据来源：B站公开页面 · 212 份大学生问卷</span>
+        <a href="#home">回到开头 ↑</a>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
