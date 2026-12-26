@@ -725,7 +725,7 @@ function initClock() {
     const op = isEve ? 0.95 : 0.85;
     const deg = h * 15;
     html += `<g transform="rotate(${deg} ${cx} ${cy})">
-      <line class="hour-bar" data-h="${h}" x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="${color}" stroke-width="9" stroke-linecap="round" opacity="${op}"/>
+      <line class="hour-bar" data-h="${h}" x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="${color}" stroke-width="10" stroke-linecap="round" opacity="${op}"/>
       <line class="hour-hit" data-h="${h}" x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2 - 30}" stroke="transparent" stroke-width="26" tabindex="0" role="button" aria-label="${h} 点，${c} 条评论" style="cursor:pointer;outline:none"/>
     </g>`;
   });
@@ -735,7 +735,7 @@ function initClock() {
     const x = cx + r * Math.cos(rad);
     const y = cy + r * Math.sin(rad);
     const hi = h === 18 || h === 21;
-    html += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-family="Georgia, serif" font-size="13" fill="${hi ? "#D1462B" : "#7A6E5D"}">${h}:00</text>`;
+    html += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-family="Georgia, serif" font-size="15" fill="${hi ? "#D1462B" : "#6B6052"}">${h}:00</text>`;
   });
   svg.innerHTML = html;
 
@@ -1362,12 +1362,206 @@ function initRx() {
   });
 }
 
+/* ============ 00 定义：四种说法 & 一罐榨菜的配方 ============ */
+const DEF_VIEWS = [
+  {
+    kicker: "从字面上拆",
+    quote: "白粥寡淡，配一包榨菜才吃得下。电子榨菜，就是给一顿饭配的那段视频：<em>不负责营养，只负责下饭</em>。",
+    type: "eq",
+    map: [
+      ["开胃", "先让人吃得下饭"],
+      ["耐放", "老剧隔几年翻出来照样看"],
+      ["百搭", "配饭、配面、配夜宵都不挑"]
+    ],
+    extra: "所以它从来不是正餐，是正餐旁边的那一小碟。"
+  },
+  {
+    kicker: "在 575 个样本视频的标签里",
+    quote: "被贴上「电子榨菜」的只有 <b class=\"mk\">22 次</b>。平台更习惯叫它「搞笑」「生活记录」「美食」，「下饭」和「治愈」各 28 次。",
+    type: "bars",
+    bars: [
+      { label: "搞笑", n: 105, value: "105 次", color: "#5F6F46" },
+      { label: "生活记录", n: 93, value: "93 次", color: "#5F6F46" },
+      { label: "美食", n: 47, value: "47 次", color: "#5F6F46" },
+      { label: "影视剪辑", n: 42, value: "42 次", color: "#8A816B" },
+      { label: "Vlog", n: 39, value: "39 次", color: "#8A816B" },
+      { label: "下饭", n: 28, value: "28 次", color: "#D9A036" },
+      { label: "治愈", n: 28, value: "28 次", color: "#D9A036" },
+      { label: "电子榨菜", n: 22, value: "22 次", color: "#D1462B", hi: true }
+    ],
+    extra: "同一个东西，平台按题材归档，不按吃法归档。"
+  },
+  {
+    kicker: "在 1,618 条评论里",
+    quote: "「电子榨菜」出现 <b class=\"mk\">0 次</b>。他们聊剧情、聊搞笑，也聊考研、失眠，和「有人陪着」。",
+    type: "bars",
+    bars: [
+      { label: "影视 / 游戏剧情讨论", n: 249, value: "249 条", color: "#3F6B78" },
+      { label: "搞笑 / 快乐", n: 206, value: "206 条", color: "#C2552F" },
+      { label: "夸赞 / 感谢 UP 主", n: 206, value: "206 条", color: "#C2552F" },
+      { label: "治愈 / 放松", n: 86, value: "86 条", color: "#C2552F" },
+      { label: "学习", n: 63, value: "63 条", color: "#5F6F46" },
+      { label: "失眠 / 睡眠", n: 39, value: "39 条", color: "#5F6F46" },
+      { label: "陪伴", n: 32, value: "32 条", color: "#5F6F46" },
+      { label: "「电子榨菜」这个词", n: 0, value: "0 条", color: "#D1462B", hi: true }
+    ],
+    extra: "「陪伴」32 条、「治愈 / 放松」86 条——没人提「电子榨菜」，但有没有被陪到，他们心里清楚。"
+  },
+  {
+    kicker: "在 212 份问卷里",
+    quote: "为什么看？得票最高的两个答案，一个跟人有关，一个跟时间有关，各占 <b class=\"mk\">34.91%</b>。",
+    type: "bars",
+    bars: [
+      { label: "不想一个人吃饭，希望有内容陪伴", pct: 34.91, color: "#D1462B", hi: true },
+      { label: "打发吃饭或休息时的空闲时间", pct: 34.91, color: "#5F6F46" },
+      { label: "缓解无聊，让吃饭过程更有趣", pct: 30.19, color: "#5F6F46" },
+      { label: "放松心情，缓解学习或生活压力", pct: 26.42, color: "#5F6F46" }
+    ],
+    extra: "换一题问「它带来了什么」：<b>38.68%</b> 选了「让吃饭过程更加轻松、愉快」。"
+  }
+];
+
+const TRAIT_ICONS = {
+  bowl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 12.4h17.2c-.5 4.7-3.7 7.2-8.6 7.2s-8.1-2.5-8.6-7.2Z"/><path d="M7 12.4c.4-2.3 2.2-3.5 5-3.5s4.6 1.2 5 3.5"/><path d="M17.6 2.4L13.4 11.4M20 3.4L15.4 11.7"/></svg>',
+  people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.4" cy="8.2" r="2.7"/><path d="M3 18.6c0-2.9 2.3-4.8 5.4-4.8s5.4 1.9 5.4 4.8"/><circle cx="16.6" cy="9.4" r="2.2"/><path d="M15.2 14.2c3-.4 5.6 1.3 5.9 4.2"/></svg>',
+  ff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.8l7.4 6.2L4 18.2Z"/><path d="M12.6 5.8L20 12l-7.4 6.2Z"/></svg>',
+  glass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.8 3.4h10.4M6.8 20.6h10.4"/><path d="M8.2 3.4c0 4.4 3.8 5.8 3.8 8.6 0-2.8 3.8-4.2 3.8-8.6"/><path d="M8.2 20.6c0-4.4 3.8-5.8 3.8-8.6 0 2.8 3.8 4.2 3.8 8.6"/><path d="M10.4 18.2h3.2"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.4 4.6h11.2a2.2 2.2 0 0 1 2.2 2.2v6.6a2.2 2.2 0 0 1-2.2 2.2h-5.2l-4 3.2v-3.2H6.4a2.2 2.2 0 0 1-2.2-2.2V6.8a2.2 2.2 0 0 1 2.2-2.2Z"/><path d="M12 13.3s-2.7-1.6-2.7-3.4c0-.9.7-1.5 1.6-1.5.5 0 .9.2 1.1.6.2-.4.6-.6 1.1-.6.9 0 1.6.6 1.6 1.5 0 1.8-2.7 3.4-2.7 3.4Z"/></svg>'
+};
+
+const TRAITS = [
+  {
+    name: "下饭", cat: "佐餐", icon: "bowl", gist: "先让嘴有事做，饭才吃得下去。",
+    ev: [
+      { b: "38.68", u: "%", s: "说它「让吃饭过程更加轻松、愉快」" },
+      { b: "59.2", u: "%", s: "的播放来自 15–60 分钟的中长视频" }
+    ]
+  },
+  {
+    name: "陪伴", cat: "独处", icon: "people", gist: "一个人吃饭时，屏幕里得有人说话。",
+    ev: [
+      { b: "34.91", u: "%", s: "因为「不想一个人吃饭，希望有内容陪伴」而看" },
+      { b: "23.11", u: "%", s: "把场景选在「独自吃饭时」" }
+    ]
+  },
+  {
+    name: "速效", cat: "解压", icon: "ff", gist: "不用铺垫，几秒钟就能笑出来。",
+    ev: [
+      { b: "105", u: "次", s: "标签「搞笑」出现最多，是视频的流量底色" },
+      { b: "9.43", u: "%", s: "看完后感到「负面情绪」的，只有这么多" }
+    ]
+  },
+  {
+    name: "耐放", cat: "保质", icon: "glass", gist: "老剧老综艺，隔几年翻出来照样下饭。",
+    ev: [
+      { b: "10", u: "%", s: "的评论迟到 10 个月以上" },
+      { b: "6.7", u: "年", s: "最久的一条评论，隔了这么久才被写下" }
+    ]
+  },
+  {
+    name: "共情", cat: "找同类", icon: "heart", gist: "看点不全在视频里，也在评论区。",
+    ev: [
+      { b: "82.08", u: "%", s: "被「与自己有相同感受的评论」吸引" },
+      { b: "90.09", u: "%", s: "会主动浏览评论区" }
+    ]
+  }
+];
+
+function initDefine() {
+  const tabs = $("#defTabs");
+  const stage = $("#defStage");
+  if (tabs && stage) {
+    let idx = 0, timer = 0;
+    const paint = i => {
+      const v = DEF_VIEWS[i];
+      let html = `<p class="def-kicker">${v.kicker}</p><p class="def-quote">${v.quote}</p>`;
+      if (v.type === "eq") {
+        html += `<div class="def-eq" role="img" aria-label="榨菜配白粥，等于视频配一顿饭">
+          <div class="eq-pair"><span class="eq-tile t-pickle">榨菜</span><span class="eq-op">:</span><span class="eq-tile t-rice">白粥</span></div>
+          <span class="eq-eq">＝</span>
+          <div class="eq-pair"><span class="eq-tile t-video">视频</span><span class="eq-op">:</span><span class="eq-tile t-meal">一顿饭</span></div>
+        </div>` + `<p class="def-maphead">榨菜的三样好处，也被原样搬进了电子榨菜：</p><div class="def-map">` + v.map.map(m => `<div class="dm-row"><span class="dm-a">${m[0]}</span><i>→</i><span class="dm-b">${m[1]}</span></div>`).join("") + `</div>`;
+      } else {
+        html += `<div class="hbars def-bars" id="defBars"></div>`;
+      }
+      html += `<p class="def-extra">${v.extra}</p>`;
+      stage.innerHTML = html;
+      if (v.type === "bars") renderBars($("#defBars"), v.bars, { threshold: 0 });
+      stage.classList.remove("switching");
+    };
+    const show = (i, animate) => {
+      idx = i;
+      $$(".def-tab", tabs).forEach(b => {
+        const on = parseInt(b.dataset.def, 10) === i;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      clearTimeout(timer);
+      if (animate) {
+        stage.classList.add("switching");
+        timer = setTimeout(() => paint(i), 190);
+      } else {
+        paint(i);
+      }
+    };
+    tabs.addEventListener("click", e => {
+      const btn = e.target.closest(".def-tab");
+      if (!btn) return;
+      const i = parseInt(btn.dataset.def, 10);
+      if (i !== idx) show(i, true);
+    });
+    show(0, false);
+  }
+
+  const ftabs = $("#formulaTabs");
+  if (ftabs) {
+    ftabs.innerHTML = TRAITS.map((t, i) =>
+      `<button class="ftab${i === 0 ? " active" : ""}" type="button" role="tab" aria-selected="${i === 0}" data-trait="${i}">${TRAIT_ICONS[t.icon]}<span>${t.name}</span></button>`
+    ).join("");
+    const jar = $("#jar"), info = $("#formulaInfo"), word = $("#jlWord"), no = $("#jlNo"), sub = $("#jlSub");
+    const cur = $("#fIdx"), name = $("#fName"), cat = $("#fCat"), gist = $("#fGist"), evid = $("#fEvid");
+    const pick = (i, animate) => {
+      const t = TRAITS[i];
+      const n = String(i + 1).padStart(2, "0");
+      no.textContent = `${n} / 05`;
+      word.textContent = t.name;
+      sub.textContent = t.cat;
+      cur.textContent = n;
+      name.textContent = t.name;
+      cat.textContent = t.cat;
+      gist.textContent = t.gist;
+      evid.innerHTML = t.ev.map(e => `<div class="f-ev"><b>${e.b}<small>${e.u}</small></b><span>${esc(e.s)}</span></div>`).join("");
+      $$(".ftab", ftabs).forEach((b, k) => {
+        const on = k === i;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      if (animate) {
+        jar.classList.remove("shake");
+        word.classList.remove("pop");
+        info.classList.remove("swap");
+        void jar.offsetWidth;
+        jar.classList.add("shake");
+        word.classList.add("pop");
+        info.classList.add("swap");
+      }
+    };
+    ftabs.addEventListener("click", e => {
+      const btn = e.target.closest(".ftab");
+      if (!btn || btn.classList.contains("active")) return;
+      pick(parseInt(btn.dataset.trait, 10), true);
+    });
+    pick(0, false);
+  }
+}
+
 /* ============ 启动 ============ */
 document.addEventListener("DOMContentLoaded", () => {
   initReveal();
   initDanmaku();
   initScrollUI();
   initCounters();
+  initDefine();
   initWaffle();
   renderBars($("#platformBars"), DATA.q3.map((d, i) => ({ label: d.label, pct: d.pct, hi: i === 0 })), { countUp: true, stagger: true, threshold: 0.12 });
   renderBars($("#momentBars"), DATA.q2.map((d, i) => ({ label: d.label, pct: d.pct, hi: i === 0 })), { countUp: true, stagger: true, threshold: 0.12 });
