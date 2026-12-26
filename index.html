@@ -51,8 +51,8 @@
       <div class="hero-copy">
         <h1>下饭的<br>不是菜，<br><em>是陪伴</em></h1>
         <p class="hero-sub">
-          我们抓取了 <strong>575 个 B 站视频</strong>、<strong>1,618 条评论</strong>，又问询了 <strong>212 位大学生</strong>。
-          当「电子榨菜」成为一代人的饭桌背景音，我们想知道：被端上桌的，究竟是内容，还是别的什么。
+          <strong class="nb">575 个 B 站视频</strong>、<strong class="nb">1,618 条评论</strong>、<strong class="nb">212 份大学生问卷</strong>。<br class="br-lg">
+          <br class="br-xs">当「电子榨菜」成了<span class="nb">饭桌背景音</span>，<br class="br-xs"><span class="br-lg">我们想知道：<br></span><span class="br-xs">我们想知道：</span>被端上桌的，<br class="br-xs">究竟是内容，还是别的什么。
         </p>
         <a href="#habit" class="btn-start">开始阅读 <span class="arrow">↓</span></a>
       </div>
@@ -123,6 +123,78 @@
   </div>
 </div>
 
+<!-- ============ 00 定义与特性 ============ -->
+<section class="section defsec" id="define">
+  <div class="wrap">
+    <div class="def-head reveal">
+      <p class="def-eyebrow"><i></i>先对个口径</p>
+      <h2>「电子榨菜」<br>到底是什么？</h2>
+      <p class="lead def-lead">
+        词面、平台、评论区、问卷，四个地方各说各的。<br class="br-lg">
+        把它们摆在一起，正好是一罐榨菜的配方。
+      </p>
+    </div>
+
+    <div class="def-grid">
+      <!-- 左：四种说法 -->
+      <div class="card def-card reveal">
+        <div class="def-tabs" id="defTabs" role="tablist" aria-label="电子榨菜的四种定义">
+          <button class="def-tab active" type="button" role="tab" aria-selected="true" data-def="0"><i>01</i>词面</button>
+          <button class="def-tab" type="button" role="tab" aria-selected="false" data-def="1"><i>02</i>平台标签</button>
+          <button class="def-tab" type="button" role="tab" aria-selected="false" data-def="2"><i>03</i>评论区</button>
+          <button class="def-tab" type="button" role="tab" aria-selected="false" data-def="3"><i>04</i>问卷</button>
+        </div>
+        <div class="def-stage" id="defStage" aria-live="polite"></div>
+      </div>
+
+      <!-- 右：一罐榨菜的配方 -->
+      <div class="formula reveal" id="formula">
+        <div class="formula-top">
+          <div class="jar" id="jar" aria-hidden="true">
+            <svg class="jar-svg" viewBox="0 0 160 196" focusable="false">
+              <ellipse cx="80" cy="185" rx="58" ry="8.5" fill="#0D0A07" opacity=".55"/>
+              <path d="M48 48 C26 58 12 88 14 118 C16 150 36 172 60 177 Q80 181 100 177 C124 172 144 150 146 118 C148 88 134 58 112 48 Z" fill="#F6E8CC"/>
+              <path d="M112 48 C134 58 148 88 146 118 C144 150 124 172 100 177 Q93 179 86 179 C104 172 125 149 129 116 C131 88 124 64 112 48 Z" fill="#E3CDA6"/>
+              <path d="M48 48 C26 58 12 88 14 118 C16 150 36 172 60 177 Q80 181 100 177 C124 172 144 150 146 118 C148 88 134 58 112 48 Z" fill="none" stroke="#17120D" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M34 84 C24 102 22 122 27 141" fill="none" stroke="#FFFCF0" stroke-width="4.5" stroke-linecap="round" opacity=".8"/>
+              <rect x="42" y="83" width="76" height="76" rx="7" fill="#FFFCF3" stroke="#1B1611" stroke-width="2.6"/>
+              <rect x="47" y="88" width="66" height="66" rx="4" fill="none" stroke="rgba(33,28,23,.36)" stroke-width="1.2" stroke-dasharray="3 3.2"/>
+              <path d="M40 54 C33 31 53 15 80 15 C107 15 127 31 120 54 C112 62 103 55 94 61 C87 56 80 62 73 56 C66 61 60 56 54 60 C48 56 44 60 40 54 Z" fill="#D1462B"/>
+              <path d="M80 16 C73 30 67 44 64 56 M80 16 C86 32 92 46 96 59 M80 16 C62 25 51 38 46 54" fill="none" stroke="#9E2E19" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+              <path d="M57 31 C63 23 71 19 80 19" fill="none" stroke="#FFF4E0" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+              <path d="M40 54 C33 31 53 15 80 15 C107 15 127 31 120 54 C112 62 103 55 94 61 C87 56 80 62 73 56 C66 61 60 56 54 60 C48 56 44 60 40 54 Z" fill="none" stroke="#17120D" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M41 55 Q80 68 119 55" fill="none" stroke="#17120D" stroke-width="7.6" stroke-linecap="round"/>
+              <path d="M41 55 Q80 68 119 55" fill="none" stroke="#E3A83B" stroke-width="4.2" stroke-linecap="round"/>
+              <circle cx="105" cy="63.5" r="5.4" fill="#E3A83B" stroke="#17120D" stroke-width="2.2"/>
+              <path d="M105 69 L101 80 M106 69 L111 78" fill="none" stroke="#E3A83B" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M21 40 v8 M17 44 h8" fill="none" stroke="#E3A83B" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="143" cy="74" r="2.4" fill="#E3A83B"/>
+            </svg>
+            <div class="jar-label">
+              <span class="jl-no" id="jlNo">01 / 05</span>
+              <span class="jl-word" id="jlWord">下饭</span>
+              <span class="jl-sub" id="jlSub">佐餐</span>
+            </div>
+          </div>
+          <div class="formula-info" id="formulaInfo">
+            <p class="f-kicker">核心特性 <span id="fIdx">01</span> / 05</p>
+            <div class="f-title"><h3 id="fName">下饭</h3><span class="f-cat" id="fCat">佐餐</span></div>
+            <p class="f-gist" id="fGist">先让嘴有事做，饭才吃得下去。</p>
+            <div class="f-evid" id="fEvid"></div>
+          </div>
+        </div>
+        <div class="formula-tabs" id="formulaTabs" role="tablist" aria-label="五种核心特性"></div>
+        <div class="formula-meta">
+          <div><span>净含量</span><b>一顿饭的时间</b></div>
+          <div><span>保质期</span><b>最久 6.7 年</b></div>
+          <div><span>配料</span><b>别人的生活 + 自己的饭</b></div>
+        </div>
+        <p class="formula-foot">点一种特性，看看它在数据里长什么样。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 01 习惯 ============ -->
 <section class="section" id="habit">
   <div class="wrap">
@@ -131,8 +203,8 @@
       <h2>先别急着吃饭，<br>先点开一个视频</h2>
     </div>
     <p class="lead reveal">
-      212 位大学生里，<strong>147 人每天至少看一次</strong>电子榨菜；每两个人里，就有一个「几乎每顿饭都会看」。
-      它已经不再是偶尔的消遣，而是一顿饭开始前的固定动作。
+      212 位大学生里，<strong>147 人每天至少看一次</strong>，每两人就有一个「几乎每顿饭都会看」。<br class="br-lg">
+      它早不是偶尔的消遣，而是开饭前的固定动作。
     </p>
 
     <div class="habit-grid">
@@ -153,7 +225,7 @@
             <span class="tag">单选 · 212 人</span>
           </div>
           <div id="platformBars" class="hbars"></div>
-          <p class="note">B站以 30.19% 排在第一位。这也是我们把镜头对准 B 站的原因。</p>
+          <p class="note">B 站以 30.19% 排第一，这也是我们把镜头对准 B 站的原因。</p>
         </div>
         <div class="card reveal">
           <div class="card-head">
@@ -181,8 +253,8 @@
       <h2>一个 4.25 亿播放的<br>「下饭菜」货架</h2>
     </div>
     <p class="lead reveal">
-      我们以 14 个关键词在 B 站搜索，每个关键词取前 48 条结果，剔除直播、活动页等非视频页面并去重后，
-      得到 <strong>575 个视频、318 位 UP 主</strong>。究竟什么样的内容，被端上了当代年轻人的饭桌？
+      在 B 站搜 <strong>14 个关键词</strong>、各取前 48 条结果，剔除直播和活动页、按 BV 去重，<br class="br-lg">
+      得到 <strong>575 个视频、318 位 UP 主</strong>。什么样的内容，被端上了这一代人的饭桌？
     </p>
 
     <div class="supply-stats reveal">
@@ -196,7 +268,7 @@
       <div class="explorer-head">
         <div>
           <h3>14 个关键词，谁最能「下饭」？</h3>
-          <p class="card-sub">点击任意关键词，查看它的播放、点赞与时长画像。切换右上角指标，看不同维度下的排序。</p>
+          <p class="card-sub">点任意关键词看它的画像，右上角换指标看排序。</p>
         </div>
         <div class="tabs" id="kwTabs">
           <button class="tab active" data-metric="play">总播放</button>
@@ -230,7 +302,7 @@
           <span class="tag">575 个视频 · 标签出现次数</span>
         </div>
         <div id="tagCloud" class="tag-cloud" aria-label="视频标签词云"></div>
-        <p class="note">「搞笑」出现 105 次，是绝对的流量底色；「电子榨菜」只出现 22 次，「治愈」28 次。</p>
+        <p class="note">「搞笑」出现 105 次，是流量底色；「电子榨菜」只有 22 次，「治愈」28 次。</p>
       </div>
     </div>
 
@@ -241,7 +313,7 @@
       </div>
       <div id="topVideos" class="topv-list"></div>
       <button id="topvMore" class="btn-more" type="button">展开全部 15 条 <span>＋</span></button>
-      <p class="note">《大明王朝1566》解说一条视频拿下 4,846 万播放，并在播放、点赞、投币、收藏、弹幕、分享六项指标上全部位列样本第一。</p>
+      <p class="note">一条《大明王朝1566》解说拿下 4,846 万播放；播放、点赞、投币、收藏、弹幕、分享六项全部第一。</p>
     </div>
   </div>
 </section>
@@ -254,8 +326,8 @@
       <h2>晚上八点，<br>评论区准时上菜</h2>
     </div>
     <p class="lead reveal">
-      1,618 条评论，时间从 2018 年一路排到 2026 年。把它们按小时摊开，一条清晰的作息曲线浮现出来：
-      <strong>越晚，越热闹。</strong>
+      <strong>1,618 条评论</strong>，从 2018 年排到 2026 年。按小时摊开，<br class="br-lg">
+      是一条<strong>越晚越热闹</strong>的作息曲线。
     </p>
 
     <div class="time-grid">
@@ -309,7 +381,7 @@
         <span class="tag">评论相对视频发布的延迟 · 对数刻度</span>
       </div>
       <div id="delayTrack" class="delay-track"></div>
-      <p class="note">一半评论发生在视频发布后 3 天内，但 10% 的评论迟到 10 个月以上，最久的一条等了 6.7 年——电子榨菜是耐储存的，老剧与老综艺总会被重新翻出来配饭。</p>
+      <p class="note">一半评论在视频发布 3 天内到达，10% 迟到 10 个月以上，最久的一条等了 6.7 年。老剧、老综艺总会被重新翻出来配饭——电子榨菜是耐储存的。</p>
     </div>
   </div>
 </section>
@@ -322,8 +394,8 @@
       <h2>在评论区，<br>没人说「电子榨菜」</h2>
     </div>
     <p class="lead reveal">
-      一个反直觉的发现：在 1,618 条评论里，<strong>「电子榨菜」出现 0 次，「下饭」只出现 1 次</strong>。
-      可在视频标签里，它们无处不在。标签是平台给内容贴的；评论区里的人，只聊自己。
+      反直觉的是，<strong>1,618 条评论里「电子榨菜」0 次，「下饭」1 次</strong>；视频标签里却不少。<br class="br-lg">
+      标签是平台贴的，评论区里的人只聊自己。
     </p>
 
     <div class="zero-contrast reveal">
@@ -346,7 +418,7 @@
           <h3>评论区都在聊什么？</h3>
           <span class="tag">关键词多标签命中</span>
         </div>
-        <p class="card-sub">占比分母为 1,618 条评论；一条评论可命中多个主题，故占比之和大于 100%。</p>
+        <p class="card-sub">分母为 1,618 条评论；一条可命中多个主题，占比之和大于 100%。</p>
         <div id="themeBars" class="hbars"></div>
       </div>
 
@@ -355,7 +427,7 @@
           <h3>高频词云</h3>
           <span class="tag">字号 = 命中评论数</span>
         </div>
-        <p class="card-sub">悬停查看出现在多少条评论里；点击<u>带下划线</u>的词，去听一句真心话。</p>
+        <p class="card-sub">悬停看命中多少条；点带下划线的词，听一句真心话。</p>
         <div id="wordCloud" class="word-cloud" aria-label="评论高频词云"></div>
         <div class="emoji-block">
           <div class="emoji-title">评论区的表情，出卖了情绪</div>
@@ -375,7 +447,7 @@
       <div class="q10-copy reveal">
         <p class="eyebrow">评论切片 <span class="sep"></span> VOICES</p>
         <h3>16 条真实评论，<br>关于被陪伴的滋味</h3>
-        <p>点击标签筛选主题；这些是公开评论的原文摘录，部分有截断。它们不宏大，却几乎每一句都对应着具体的一天。</p>
+        <p>点标签筛选主题。均摘自公开评论，部分有截断——不宏大，却都落在具体的一天里。</p>
         <div class="chips" id="quoteFilters" role="tablist" aria-label="评论主题筛选">
           <button class="chip active" data-cat="all">全部 16</button>
           <button class="chip" data-cat="exam">深夜与考场</button>
@@ -398,7 +470,8 @@
       <h2>我们都以为，<br>自己只是「随便看看」</h2>
     </div>
     <p class="lead reveal">
-      212 份问卷里，藏着几个互相打架的答案。先来做几道他们做过的题——看看你和大多数人，是不是一边的。
+      212 份问卷里，藏着几个互相打架的答案。<br class="br-lg">
+      做几道他们做过的题，看看你和大多数人站没站一边。
     </p>
 
     <div class="card quiz reveal">
@@ -417,7 +490,7 @@
       <div class="emotion-copy">
         <p class="eyebrow">情绪光谱</p>
         <h3>看完电子榨菜，<br>他们说自己感觉如何？</h3>
-        <p>快乐、治愈、解压、共鸣排在前列；明确感到「负面情绪」的只有 9.43%。电子榨菜不是没有代价，但它首先是一种低成本的自我调节。</p>
+        <p>快乐、治愈、解压、共鸣排在前列，选「负面情绪」的只有 9.43%。它有代价，但首先是一种低成本的自我调节。</p>
       </div>
       <div class="emotion-bars">
         <div id="emotionBars" class="emotion-viz"></div>
